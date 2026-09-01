@@ -213,14 +213,6 @@ a{ color:inherit; }
 .sc-chips{ display:flex; flex-wrap:wrap; gap:.4rem; }
 .sc-chips span{ font-family: var(--f-mono); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color: var(--night-ink2); border:1px solid var(--night-line); border-radius:999px; padding:.3rem .7rem; }
 
-.more-grid{ display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:1px; background: var(--night-line); border:1px solid var(--night-line); margin-top: var(--s3); border-radius:16px; overflow:hidden; }
-@media (max-width:720px){ .more-grid{ grid-template-columns:1fr; } }
-.more-item{ background: var(--night-bg); padding: var(--s4); transition: background .3s var(--ease2); }
-.more-item:hover{ background: var(--night-bg2); }
-.more-item .mk{ color: var(--night-ink3); }
-.more-item h4{ font-family: var(--f-display); font-weight:700; font-size:1.05rem; margin: var(--s2) 0 .5rem; letter-spacing:-.01em; }
-.more-item p{ color: var(--night-ink2); font-size:.9rem; max-width:44ch; }
-.more-item .mo-metric{ display:block; font-family: var(--f-mono); font-size:.72rem; color: var(--accent); margin-top: var(--s2); }
 
 /* ============================================================
    LAB: interactive demos of real projects (day)
@@ -344,6 +336,35 @@ a{ color:inherit; }
 .cs-stats .rs{ display:flex; flex-direction:column; gap:.15rem; }
 .cs-stats .rs b{ font-family: var(--f-display); font-weight:800; font-size:1.7rem; color: var(--night-ink); font-variant-numeric: tabular-nums; }
 .cs-stats .rs.win b{ color: var(--accent); }
+
+/* ABR: three algorithms racing one trace */
+.abr-body{ padding: var(--s4); display:flex; flex-direction:column; gap: var(--s3); }
+.abr-net{ color: var(--night-ink3); position:relative; }
+.abr-net svg{ display:block; width:100%; height:34px; }
+.abr-netlabel{ font-family: var(--f-mono); font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color: var(--night-ink3); }
+.abr-cols{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--s2); }
+.abr-col{ display:flex; flex-direction:column; gap:.45rem; min-width:0; }
+.abr-name{ font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color: var(--night-ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.abr-screen{ position:relative; aspect-ratio:16/10; border:1px solid var(--night-line); border-radius:8px; background: var(--night-bg); display:flex; align-items:flex-end; justify-content:center; padding:.5rem; overflow:hidden; }
+.abr-screen.stalled{ border-color:#C4442E; background:#2A1512; }
+.abr-ladder{ display:flex; align-items:flex-end; gap:.28rem; height:100%; }
+.abr-ladder i{ width:11px; border-radius:2px; background: var(--night-line); align-self:flex-end; }
+.abr-ladder i:nth-child(1){ height:34%; } .abr-ladder i:nth-child(2){ height:64%; } .abr-ladder i:nth-child(3){ height:94%; }
+.abr-ladder i.on{ background: var(--accent); }
+.abr-screen.stalled .abr-ladder i.on{ background:#C4442E; }
+.abr-stall{ position:absolute; top:.4rem; left:0; right:0; text-align:center; font-size:.55rem; letter-spacing:.14em; text-transform:uppercase; color:#F0846E; opacity:0; transition:opacity .12s linear; }
+.abr-screen.stalled .abr-stall{ opacity:1; }
+.abr-meter{ height:34px; border-radius:4px; background: var(--night-line); display:flex; align-items:flex-end; overflow:hidden; }
+.abr-meter i{ display:block; width:100%; height:0; background: var(--accent-2); transition: height .12s linear; }
+.abr-meter i.low{ background:#C4442E; }
+.abr-buflabel{ font-size:.55rem; letter-spacing:.12em; text-transform:uppercase; color: var(--night-ink3); display:flex; justify-content:space-between; gap:.3rem; }
+.abr-bufval{ font-weight:600; color: var(--night-ink2); font-variant-numeric: tabular-nums; letter-spacing:.04em; }
+.abr-bufval.low{ color:#F0846E; }
+.abr-qoe{ display:flex; align-items:baseline; gap:.3rem; }
+.abr-qoe b{ font-family: var(--f-display); font-weight:800; font-size:1.35rem; color: var(--night-ink); font-variant-numeric: tabular-nums; }
+.abr-qoe span{ font-family: var(--f-mono); font-size:.55rem; letter-spacing:.1em; text-transform:uppercase; color: var(--night-ink3); }
+.abr-sub{ font-size:.58rem; color: var(--night-ink3); }
+@media (max-width:520px){ .abr-ladder i{ width:8px; } .abr-qoe b{ font-size:1.1rem; } }
 .cs-stats .rs span{ font-family: var(--f-mono); font-size:.58rem; letter-spacing:.1em; text-transform:uppercase; color: var(--night-ink3); }
 
 /* ============================================================
@@ -495,7 +516,7 @@ footer{ padding: var(--s3) 0 var(--s5); display:flex; flex-wrap:wrap; gap: var(-
         <div class="sc-top mono"><span class="tag">Compilers</span></div>
         <h3>MicroC Optimizing Compiler</h3>
         <p>A full front-to-back compiler for a C subset, from an ANTLR grammar through AST, IR, and an assembly backend. The liveness-driven register allocator (running live in the lab below) is the main reason the generated code beats the reference cycle count.</p>
-        <div class="sc-bottom"><span class="sc-metric">~39% fewer cycles than reference counting</span><div class="sc-chips"><span>Java</span><span>ANTLR</span><span>IR</span><span>Codegen</span><span>Register allocation</span></div></div>
+        <div class="sc-bottom"><span class="sc-metric">~35% fewer cycles than reference counting</span><div class="sc-chips"><span>Java</span><span>ANTLR</span><span>IR</span><span>Codegen</span><span>Register allocation</span></div></div>
       </article>
 
       <article class="stack-card r" style="top: 9.9rem;">
@@ -505,36 +526,55 @@ footer{ padding: var(--s3) 0 var(--s5); display:flex; flex-wrap:wrap; gap: var(-
         <div class="sc-bottom"><div class="sc-chips"><span>C++</span><span>Graphs</span><span>STA</span><span>Union-Find</span><span>MST</span></div></div>
       </article>
 
-      <article class="stack-card r" style="top: 11rem;">
+      <article class="stack-card r" style="top: 11.0rem;">
+        <div class="sc-top mono"><span class="tag">Networking · Distributed Systems</span></div>
+        <h3>SDN Control Plane</h3>
+        <p>A centralised controller that owns the topology and hands routing tables down to a network of switches. Switches exchange heartbeats and report what they can see; the controller reruns Dijkstra and pushes fresh tables whenever a link or a switch dies, or comes back. A neighbour silent for three intervals is declared dead, which tolerates a lost datagram without tearing down a working link.</p>
+        <div class="sc-bottom"><div class="sc-chips"><span>Python</span><span>Dijkstra</span><span>UDP</span><span>Failure detection</span><span>Sockets</span></div></div>
+      </article>
+
+      <article class="stack-card r" style="top: 12.1rem;">
+        <div class="sc-top mono"><span class="tag">RTL · Verification</span></div>
+        <h3>AHB-Lite UART Slave</h3>
+        <p>A UART receiver exposed to a processor as a memory-mapped peripheral on an AHB-Lite bus, in SystemVerilog: address decode and status registers over a receive chain of control FSM, bit-period timer, and shift register. The serial input is asynchronous to the bus clock, so it crosses domains through two-flop synchronisers before anything samples it.</p>
+        <div class="sc-bottom"><div class="sc-chips"><span>SystemVerilog</span><span>AHB-Lite</span><span>FSM</span><span>CDC</span><span>Testbench</span></div></div>
+      </article>
+
+      <article class="stack-card r" style="top: 13.2rem;">
         <div class="sc-top mono"><span class="tag">Embedded · Hardware</span></div>
         <h3>Physical Rocket League</h3>
         <p>Car soccer, built for real: a custom PCB driving ESP32 motor control and Wii Nunchuk input, two RC cars remote-controlled over ESPNOW, and a phone mounted above a 3×5 ft playfield calling goals as well as enabling Player versus AI mode with OpenCV and a Greedy algorithm. Full SW/HW co-design, from board layout to gameplay.</p>
         <div class="sc-bottom"><span class="sc-metric">Won the award for best senior design project</span><div class="sc-chips"><span>ESP32</span><span>Custom PCB</span><span>ESPNOW</span><span>OpenCV</span></div></div>
       </article>
-    </div>
 
-    <div class="more-grid r">
-      <div class="more-item">
-        <span class="mono mk">ML · Retrieval</span>
-        <h4>Attack Similarity Retrieval</h4>
-        <p>Embedding-based nearest-neighbor search that scores novel ransomware against known family signatures, no retrain needed as new families emerge.</p>
-        <span class="mo-metric">100 → ~10 attacks reviewed manually per week</span>
-      </div>
-      <div class="more-item">
-        <span class="mono mk">Robotics · Perception</span>
-        <h4>Mars Rover Guidance &amp; Navigation</h4>
-        <p>Autonomous path planning and obstacle avoidance in modern C++: SLAM with multithreaded sensor fusion across camera, IMU, and GPS, YOLO for object detection, QR checkpoint tracking, and an MQTT comms link back to the ground station.</p>
-      </div>
-      <div class="more-item">
-        <span class="mono mk">Systems Design</span>
-        <h4>Broker-Agnostic Trading Bot</h4>
-        <p>Strategies, backtest engine, and live paper trading all talk to one Broker interface, never a vendor SDK, so identical strategy code runs against a simulator, equities, or crypto unmodified. Signals are position targets, so a long can flip straight to a short in one fill.</p>
-      </div>
-      <div class="more-item">
-        <span class="mono mk">AI Infrastructure</span>
-        <h4>MCP Code Review Agent</h4>
-        <p>An MCP-integrated code review agent built as part of an AI-assisted SDLC initiative, now sitting directly in the CI/CD pipeline.</p>
-      </div>
+      <article class="stack-card r" style="top: 14.3rem;">
+        <div class="sc-top mono"><span class="tag">ML · Retrieval</span></div>
+        <h3>Attack Similarity Retrieval</h3>
+        <p>Ransomware behaviour turned into a vector: the type and strength of encryption, the cipher used, where the header and trailer offsets fall, which file types were hit and how many. Nearest-neighbor search then answers one question, does this resemble anything already known, and the samples that match <strong>no family closely</strong> are the ones escalated for manual review. That triage is what took the queue from 100 attacks a week to about 10. Embeddings rather than a classifier on purpose: new families appear daily, and a classifier needs a retrain for every one of them, each retrain slower than the last.</p>
+        <div class="sc-bottom"><span class="sc-metric">100 → ~10 attacks reviewed manually per week</span><div class="sc-chips"><span>Embeddings</span><span>Nearest-neighbor search</span></div></div>
+      </article>
+
+      <article class="stack-card r" style="top: 15.4rem;">
+        <div class="sc-top mono"><span class="tag">Robotics · Perception</span></div>
+        <h3>Mars Rover Guidance &amp; Navigation</h3>
+        <p>A competition rover that had to cross unknown terrain and reach every checkpoint, each one marked by a flag carrying a QR code, without hitting whatever obstacles the course put in between. YOLO finds the flags, and the QR code on the flag identifies which checkpoint it is. Underneath that, SLAM builds the map as the rover drives, fusing camera, IMU and GPS across separate threads, with path planning and obstacle avoidance in modern C++ and an MQTT link carrying telemetry back to the ground station.</p>
+        <div class="sc-bottom"><div class="sc-chips"><span>C++</span><span>SLAM</span><span>YOLO</span><span>MQTT</span><span>Threading</span></div></div>
+      </article>
+
+      <article class="stack-card r" style="top: 16.5rem;">
+        <div class="sc-top mono"><span class="tag">Networking · Transport</span></div>
+        <h3>Reliable Transport</h3>
+        <p>Reliable file transfer over a channel that drops, delays and reorders packets: sequence numbers, acknowledgements, retransmission on timeout, and a receiver that reassembles out-of-order arrivals. The sender keeps a window of packets in flight, and the window is sized from the <strong>bandwidth-delay product</strong> rather than a constant, which is the smallest window that keeps the link full. Below it the sender sits idle waiting for acknowledgements; above it packets only queue. Benchmarked against a stop-and-wait baseline that waits a full round trip per packet.</p>
+        <div class="sc-bottom"><span class="sc-metric">5.8× faster than stop-and-wait on identical traffic</span><div class="sc-chips"><span>Python</span><span>UDP</span><span>Sliding window</span><span>Sockets</span></div></div>
+      </article>
+
+      <article class="stack-card r" style="top: 17.6rem;">
+        <div class="sc-top mono"><span class="tag">AI Infrastructure</span></div>
+        <h3>MCP Code Review Agent</h3>
+        <p>A code review agent wired into CI through MCP, which is what lets it see more than the diff: the repository and the linked Jira issue are both in context. It reviews for logical correctness, code quality, test quality, and <strong>whether the change actually does what its ticket says</strong>, then comments on the pull request wherever it is more than 50% confident. Developers clear the obvious fixes before a human opens the PR, which is where the time comes off the review and merge cycle.</p>
+        <div class="sc-bottom"><div class="sc-chips"><span>MCP</span><span>CI/CD</span><span>Jira</span><span>LLM review</span></div></div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -725,6 +765,30 @@ footer{ padding: var(--s3) 0 var(--s5); display:flex; flex-wrap:wrap; gap: var(-
             <button class="dbtn" id="csStep" type="button">Step</button>
             <button class="dbtn active" id="csPlay" type="button">Play</button>
             <button class="dbtn" id="csReset" type="button">Reset</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Adaptive bitrate -->
+      <article class="lab-item rev r">
+        <div class="lab-copy">
+          <div class="repo mono"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>adaptive-bitrate-streaming</div>
+          <h3>Adaptive Bitrate, Racing</h3>
+          <p>Three video clients stream the same file over the same network. Each one picks a quality level for every chunk before downloading it, knowing only what has already happened.</p>
+          <p>The naive client always asks for the highest quality and spends the run buffering. Mine watches the buffer, or plans seven chunks ahead against a deliberately pessimistic throughput estimate. <strong>Stalls cost four times what quality earns</strong>, so being greedy loses badly.</p>
+          <span class="lab-status mono" id="abrStatus">press play</span>
+        </div>
+        <div class="device r">
+          <div class="device-bar"><span class="mono" style="color:var(--night-ink3)">run_all.py</span><div class="dots"><i></i><i></i><i></i></div></div>
+          <div class="abr-body">
+            <div class="abr-netlabel">network throughput</div>
+            <div class="abr-net" id="abrNet"></div>
+            <div class="abr-cols" id="abrCols"></div>
+          </div>
+          <div class="device-ctrls">
+            <button class="dbtn" id="abrStep" type="button">Step</button>
+            <button class="dbtn active" id="abrPlay" type="button">Play</button>
+            <button class="dbtn" id="abrReset" type="button">Reset</button>
           </div>
         </div>
       </article>
@@ -1164,6 +1228,286 @@ footer{ padding: var(--s3) 0 var(--s5); display:flex; flex-wrap:wrap; gap: var(-
     resetBtn.addEventListener("click", reset);
 
     reset();
+  })();
+
+  /* ============ ABR: three algorithms racing one trace ============ */
+  (function(){
+    var colsEl = document.getElementById("abrCols");
+    if (!colsEl) return;
+    var statusEl = document.getElementById("abrStatus");
+    var stepBtn  = document.getElementById("abrStep");
+    var playBtn  = document.getElementById("abrPlay");
+    var resetBtn = document.getElementById("abrReset");
+    var netEl    = document.getElementById("abrNet");
+
+    var LEVELS = 3, TOP = LEVELS - 1;
+    var CHUNK = 1, BUFMAX = 30, BASE = 1;
+    var QC = 2, VC = 1, RC = 8;          /* quality, variation, rebuffer coeffs */
+    var TOTAL = 96;                       /* chunks in the demo */
+    var HORIZON = 7, WINDOW = 5, DISCOUNT = 0.40;
+    var RESERVOIR = 0.05, CUSHION = 0.40;
+
+    /* Seeded PRNG so every visitor sees the same run and the numbers below
+       the demo are reproducible. */
+    function mulberry(a){
+      return function(){
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        var t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function gauss(rnd, mean, sd){
+      var u = 1 - rnd(), v = rnd();
+      return mean + sd * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+
+    /* A constrained link. Sustaining the top quality level needs about 4 Mbps
+       and this averages 1.8, so a client that always asks for the best quality
+       cannot keep up and spends the run buffering. Long dwell times between
+       rate changes, because a link that changes every few seconds is not
+       predictable by anything and makes the comparison meaningless. */
+    var trace = (function(){
+      var rnd = mulberry(20260831), sched = [], t = 0;
+      while (t < TOTAL * 4){
+        sched.push([t, Math.max(0.5, gauss(rnd, 1.8, 0.60))]);
+        t += 9 + Math.floor(rnd() * 10);
+      }
+      var ratios = [], cur = 1;
+      for (var i = 0; i < TOTAL; i++){
+        cur = Math.min(1.6, Math.max(0.3, cur + gauss(rnd, 0, 0.18)));
+        ratios.push(cur);
+      }
+      return { sched: sched, ratios: ratios };
+    })();
+
+    var ladders = trace.ratios.map(function(r){
+      var l = [];
+      for (var i = 0; i < LEVELS; i++) l.push(BASE * r * Math.pow(2, i));
+      return l;
+    });
+
+    function rateAt(t){
+      var rate = trace.sched[0][1];
+      for (var i = 0; i < trace.sched.length; i++){
+        if (trace.sched[i][0] <= t) rate = trace.sched[i][1]; else break;
+      }
+      return rate;
+    }
+
+    /* Integrate across rate changes rather than holding the opening rate,
+       which would understate any download that straddles a drop. */
+    function downloadTime(size, start){
+      var remaining = size, t = start, guard = 0;
+      while (remaining > 1e-9 && guard++ < 5000){
+        var rate = rateAt(t), nxt = null;
+        for (var i = 0; i < trace.sched.length; i++){
+          if (trace.sched[i][0] > t){ nxt = trace.sched[i][0]; break; }
+        }
+        var span = (nxt === null) ? Infinity : nxt - t;
+        var deliverable = rate * span;
+        if (deliverable >= remaining) return (t - start) + remaining / rate;
+        remaining -= deliverable; t = nxt;
+      }
+      return (t - start) + remaining / rateAt(t);
+    }
+
+    /* ---- the three algorithms ------------------------------------------ */
+
+    function alwaysHighest(){ return TOP; }
+
+    function bufferBased(s){
+      var reservoir = RESERVOIR * BUFMAX, cushion = CUSHION * BUFMAX, target;
+      if (s.buffered <= reservoir) target = 0;
+      else if (s.buffered >= reservoir + cushion) target = TOP;
+      else target = (s.buffered - reservoir) / cushion * TOP;
+      return Math.max(0, Math.min(TOP, Math.floor(target)));
+    }
+
+    function plan(idx, depth, buffered, tp, last){
+      if (depth === 0 || idx >= ladders.length) return { score: 0, first: 0 };
+      var sizes = ladders[idx], best = -Infinity, bestFirst = 0;
+      for (var i = 0; i < sizes.length; i++){
+        var dl = sizes[i] / tp;
+        var reb = Math.max(0, dl - buffered);
+        var after = Math.min(BUFMAX, Math.max(0, buffered - dl) + CHUNK);
+        var step = QC * i - RC * reb;
+        if (last !== null) step -= VC * Math.abs(i - last);
+        var total = step + plan(idx + 1, depth - 1, after, tp, i).score;
+        if (total > best){ best = total; bestFirst = i; }
+      }
+      return { score: best, first: bestFirst };
+    }
+
+    function makeRobustMpc(){
+      var history = [];
+      return function(s){
+        if (s.prevThroughput > 0) history.push(s.prevThroughput);
+        var w = history.slice(-WINDOW);
+        if (!w.length) return 0;
+        var inv = 0;
+        for (var i = 0; i < w.length; i++) inv += 1 / w[i];
+        /* Harmonic mean, because throughput is a rate and the arithmetic mean
+           overweights the fast samples. Discounted because over-predicting
+           costs a stall at 8/s while under-predicting costs 2 per level. */
+        var tp = (w.length / inv) * DISCOUNT;
+        if (tp <= 0) return 0;
+        return plan(s.index, HORIZON, s.buffered, tp, s.prevLevel).first;
+      };
+    }
+
+    /* ---- clients -------------------------------------------------------- */
+
+    var SPECS = [
+      { name: "Always highest", tag: "naive",  make: function(){ return alwaysHighest; } },
+      { name: "BBA",            tag: "buffer", make: function(){ return bufferBased; } },
+      { name: "RobustMPC",      tag: "mpc",    make: makeRobustMpc }
+    ];
+
+    var clients, index, playing = false, timer = null;
+
+    function build(){
+      colsEl.innerHTML = "";
+      clients = SPECS.map(function(spec){
+        var el = document.createElement("div");
+        el.className = "abr-col";
+        el.innerHTML =
+          '<div class="abr-name mono">' + spec.name + '</div>' +
+          '<div class="abr-screen"><span class="abr-stall mono">buffering</span>' +
+          '<div class="abr-ladder"><i></i><i></i><i></i></div></div>' +
+          '<div class="abr-meter"><i></i></div>' +
+          '<div class="abr-buflabel mono">buffer <b class="abr-bufval">0.0s</b></div>' +
+          '<div class="abr-qoe"><b>0.00</b><span>QoE</span></div>' +
+          '<div class="abr-sub mono"><span class="abr-stalls">0.0s</span> stalled</div>';
+        colsEl.appendChild(el);
+        return {
+          name: spec.name, decide: spec.make(), el: el,
+          ladderEls: el.querySelectorAll(".abr-ladder i"),
+          meterEl: el.querySelector(".abr-meter i"),
+          screenEl: el.querySelector(".abr-screen"),
+          qoeEl: el.querySelector(".abr-qoe b"),
+          bufEl: el.querySelector(".abr-bufval"),
+          stallsEl: el.querySelector(".abr-stalls"),
+          level: 0, prevLevel: null, buffered: 0, clock: 0, prevTp: 0,
+          quality: 0, variation: 0, rebuffer: 0, stalling: false
+        };
+      });
+    }
+
+    function advance(c){
+      var ladder = ladders[index];
+      var lvl = c.decide({
+        buffered: c.buffered, prevThroughput: c.prevTp,
+        ladder: ladder, index: index, prevLevel: c.prevLevel
+      });
+      lvl = Math.max(0, Math.min(TOP, lvl | 0));
+
+      var elapsed = downloadTime(ladder[lvl], c.clock);
+      var reb = Math.max(0, elapsed - c.buffered);
+
+      c.buffered = Math.min(BUFMAX, Math.max(0, c.buffered - elapsed) + CHUNK);
+      c.clock += elapsed;
+      c.prevTp = elapsed > 0 ? ladder[lvl] / elapsed : 0;
+      c.quality += lvl;
+      if (c.prevLevel !== null) c.variation += Math.abs(lvl - c.prevLevel);
+      c.rebuffer += reb;
+      c.prevLevel = lvl;
+      c.level = lvl;
+      c.stalling = reb > 0.02;
+    }
+
+    function qoe(c, done){
+      if (!done) return 0;
+      return (QC * c.quality - VC * c.variation - RC * c.rebuffer) / (done * CHUNK);
+    }
+
+    function render(){
+      var done = index;
+      clients.forEach(function(c){
+        for (var i = 0; i < c.ladderEls.length; i++){
+          c.ladderEls[i].className = (i <= c.level && done) ? "on" : "";
+        }
+        c.meterEl.style.height = Math.round(c.buffered / BUFMAX * 100) + "%";
+        c.meterEl.className = c.buffered < 2 ? "low" : "";
+        /* The bar alone cannot show this: a client that never keeps up sits at
+           about one chunk, which is 3% of a 30s meter and a couple of pixels.
+           The number makes "pinned just above empty" readable. */
+        c.bufEl.textContent = c.buffered.toFixed(1) + "s";
+        c.bufEl.classList.toggle("low", c.buffered < 2);
+        c.screenEl.classList.toggle("stalled", c.stalling);
+        c.qoeEl.textContent = qoe(c, done).toFixed(2);
+        c.stallsEl.textContent = c.rebuffer.toFixed(1) + "s";
+      });
+    }
+
+    function drawTrace(){
+      if (!netEl) return;
+      var w = netEl.clientWidth || 420, h = 34;
+      var pts = [], maxRate = 0, span = TOTAL * 1.6;
+      for (var x = 0; x < w; x++){
+        var r = rateAt(x / w * span);
+        if (r > maxRate) maxRate = r;
+        pts.push(r);
+      }
+      var d = "";
+      for (var i = 0; i < pts.length; i++){
+        d += (i ? "L" : "M") + i + "," + (h - pts[i] / (maxRate || 1) * (h - 4) - 2).toFixed(1);
+      }
+      netEl.innerHTML =
+        '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+    }
+
+    function setStatus(){
+      if (index === 0){ statusEl.textContent = "press play"; return; }
+      if (index >= TOTAL){
+        var best = clients[2], worst = clients[0];
+        statusEl.textContent = "done: RobustMPC " + qoe(best, index).toFixed(2) +
+          " QoE, " + best.rebuffer.toFixed(1) + "s stalled vs " +
+          worst.rebuffer.toFixed(1) + "s";
+        return;
+      }
+      statusEl.textContent = "chunk " + index + " / " + TOTAL;
+    }
+
+    function stepForward(){
+      if (index >= TOTAL) return;
+      clients.forEach(advance);
+      index++;
+      render();
+      setStatus();
+      if (index >= TOTAL) pause();
+    }
+
+    function play(){
+      if (index >= TOTAL) reset();
+      playing = true;
+      playBtn.classList.add("active");
+      playBtn.textContent = "Pause";
+      timer = setInterval(stepForward, reduced ? 260 : 130);
+    }
+    function pause(){
+      playing = false;
+      if (timer) clearInterval(timer);
+      timer = null;
+      playBtn.classList.remove("active");
+      playBtn.textContent = "Play";
+    }
+    function reset(){
+      pause();
+      index = 0;
+      build();
+      render();
+      setStatus();
+    }
+
+    stepBtn.addEventListener("click", function(){ pause(); stepForward(); });
+    playBtn.addEventListener("click", function(){ playing ? pause() : play(); });
+    resetBtn.addEventListener("click", reset);
+    window.addEventListener("resize", drawTrace);
+
+    reset();
+    drawTrace();
   })();
 })();
 </script>
