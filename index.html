@@ -506,8 +506,8 @@ footer{ padding: var(--s3) 0 var(--s5); display:flex; flex-wrap:wrap; gap: var(-
       <article class="stack-card r" style="top: 5.5rem;">
         <div class="sc-top mono"><span class="tag">Security Infrastructure</span></div>
         <h3>Ransomware Detonation Sandbox</h3>
-        <p>Production infrastructure for detonating live ransomware safely: an isolated Windows VM network on VMware vSphere/ESXi, with VLANs and DHCP tuned to look internet-facing to the sample, fed by an S3-backed ingestion pipeline that prunes millions of ransomware samples a day without ever letting the untrusted detonation side touch the clean room.</p>
-        <div class="sc-bottom"><span class="sc-metric">80% fewer failed detonations · millions of samples pruned daily</span><div class="sc-chips"><span>VMware vSphere</span><span>ESXi</span><span>VLANs</span><span>DHCP</span><span>AWS S3</span></div></div>
+        <p>Production infrastructure for detonating live ransomware safely. The sandbox sits on its own vSphere Distributed Switch port group, segmented from both the corporate network and the ESXi host, with traffic routed through an iptables firewall and a gateway VM running DHCP, DNS, and FakeNet so a sample believes it has reached the internet. Zeek and osquery stream telemetry into an ELK stack, and an S3-backed ingestion pipeline prunes millions of samples a day without the untrusted side ever touching the clean room.</p>
+        <div class="sc-bottom"><span class="sc-metric">80% fewer failed detonations · millions of samples pruned daily</span><div class="sc-chips"><span>vSphere</span><span>iptables</span><span>FakeNet</span><span>Zeek</span><span>osquery</span><span>ELK</span><span>AWS S3</span></div></div>
       </article>
 
       <article class="stack-card r" style="top: 6.6rem;">
@@ -582,9 +582,9 @@ footer{ padding: var(--s3) 0 var(--s5); display:flex; flex-wrap:wrap; gap: var(-
 
       <article class="stack-card r" style="top: 17.6rem;">
         <div class="sc-top mono"><span class="tag">AI Infrastructure</span></div>
-        <h3>MCP Code Review Agent</h3>
-        <p>A code review agent wired into CI through MCP, which is what lets it see more than the diff: the repository and the linked Jira issue are both in context. It reviews for logical correctness, code quality, test quality, and <strong>whether the change actually does what its ticket says</strong>, then comments on the pull request wherever it is more than 50% confident. Developers clear the obvious fixes before a human opens the PR, which is where the time comes off the review and merge cycle.</p>
-        <div class="sc-bottom"><div class="sc-chips"><span>MCP</span><span>CI/CD</span><span>Jira</span><span>LLM review</span></div></div>
+        <h3>MCP Developer Agents</h3>
+        <p>Two agents in the development pipeline, both wired through MCP so they see more than the text in front of them. The reviewer reads a pull request with the repository and the linked Jira issue in context, checking logical correctness, code quality, test quality, and <strong>whether the change actually does what its ticket says</strong>, then comments wherever it is more than 50% confident, so developers clear the obvious fixes before a human opens the PR. The team assistant tracks Jira, Confluence, Bitbucket, and commit activity to run standups, flag stale tasks, feed sprint planning, and check epic milestones. Both are adopted company-wide.</p>
+        <div class="sc-bottom"><div class="sc-chips"><span>MCP</span><span>CI/CD</span><span>Jira</span><span>Confluence</span><span>Bitbucket</span><span>LLM review</span></div></div>
       </article>
 
     </div>
@@ -602,14 +602,14 @@ footer{ padding: var(--s3) 0 var(--s5); display:flex; flex-wrap:wrap; gap: var(-
         <h3>Index Engines</h3><span class="role">Software Engineer</span>
         <ul>
           <li>Designed an embedding-based similarity retrieval system that scores novel ransomware against known family signatures via nearest-neighbor search, <strong>avoiding a retrain every time a new family emerges</strong> and cutting manual review from 100 attacks to ~10 weekly.</li>
-          <li>Configured the isolated network environment for Windows VM-based ransomware detonation sandboxing, leveraging VMware vSphere/ESXi, VLANs, and DHCP to enable internet-facing access while <strong>reducing failed detonations 80%</strong>.</li>
+          <li>Designed an isolated ransomware detonation network on a vSphere Distributed Switch port group, routing sandbox traffic through an iptables firewall and gateway VM with DHCP, DNS, and FakeNet, streaming Zeek and osquery telemetry into an ELK stack (Elasticsearch, Logstash, Kibana), segmented from the corporate network and the ESXi host while <strong>reducing failed detonations 80%</strong>.</li>
           <li>Engineered the ingestion pipeline that prunes millions of ransomware samples daily for detonation, using AWS S3 as an air-gapped intermediary so the untrusted detonation environment never directly touches the clean room.</li>
           <li>Wrote AVX2-optimized, cache-conscious file integrity checks (PNG/PDF) in C inside the performance-sensitive backup crawler, deterministically flagging corrupted files in a single-shot setting.</li>
           <li>Designed distributed PostgreSQL pipelines that automatically store and structure ransomware telemetry post-analysis, supporting queryability across attack behaviors and enabling anomaly detection and reanalysis over time.</li>
           <li>Engineered a <strong>30× faster</strong> automated analysis environment for post-ransomware investigations on Windows filesystems, leveraging LLMs and classifiers to streamline incident triage as part of our AI infrastructure.</li>
           <li>Developed a single-shot file encryption probability model achieving <strong>0.997 F1</strong>, decisive in critical customer requirement evaluations and driving measurable improvements across core product capabilities.</li>
           <li>Engineered a low-level disk attack detection system analyzing raw device metrics and filesystem state across backup and disk types to identify storage-layer threats in production, <strong>reducing false positives to ~0%</strong>.</li>
-          <li>Led an AI-assisted SDLC initiative, building an MCP-integrated code review agent now integral to the CI/CD pipeline.</li>
+          <li>Led an AI-assisted SDLC initiative, building an MCP-integrated code review agent in the CI/CD pipeline and a team assistant that tracks Jira, Confluence, Bitbucket, and commit activity to deliver standups, stale task alerts, sprint planning input, and epic milestone checks, <strong>now adopted company-wide</strong>.</li>
         </ul>
         <div class="stats">
           <div class="stat"><b>0.997</b><span>F1 · encryption model</span></div>
@@ -667,18 +667,24 @@ footer{ padding: var(--s3) 0 var(--s5); display:flex; flex-wrap:wrap; gap: var(-
 
   <div class="ticker-cap mono">Systems</div>
   <div class="ticker-row rev"><div class="ticker-track">
-    <span>Linux</span><span>GDB</span><span>AVX2 / SIMD</span><span>Distributed Systems</span><span>Docker</span><span>VMware ESXi</span><span>Threading</span>
-    <span>Linux</span><span>GDB</span><span>AVX2 / SIMD</span><span>Distributed Systems</span><span>Docker</span><span>VMware ESXi</span><span>Threading</span>
+    <span>Linux</span><span>GDB</span><span>AVX2 / SIMD</span><span>Distributed Systems</span><span>Docker</span><span>VMware vSphere/ESXi</span><span>Multithreading</span>
+    <span>Linux</span><span>GDB</span><span>AVX2 / SIMD</span><span>Distributed Systems</span><span>Docker</span><span>VMware vSphere/ESXi</span><span>Multithreading</span>
+  </div></div>
+
+  <div class="ticker-cap mono">Networking &amp; security</div>
+  <div class="ticker-row"><div class="ticker-track">
+    <span>TCP/IP</span><span>VLANs</span><span>DHCP</span><span>DNS</span><span>iptables</span><span>Zeek</span><span>osquery</span><span>FakeNet</span><span>ELK Stack</span>
+    <span>TCP/IP</span><span>VLANs</span><span>DHCP</span><span>DNS</span><span>iptables</span><span>Zeek</span><span>osquery</span><span>FakeNet</span><span>ELK Stack</span>
   </div></div>
 
   <div class="ticker-cap mono">Learning &amp; data</div>
-  <div class="ticker-row"><div class="ticker-track">
+  <div class="ticker-row rev"><div class="ticker-track">
     <span>PyTorch</span><span>scikit-learn</span><span>TensorFlow</span><span>XGBoost</span><span>NumPy</span><span>OpenCV</span><span>RAG</span><span>MCP</span>
     <span>PyTorch</span><span>scikit-learn</span><span>TensorFlow</span><span>XGBoost</span><span>NumPy</span><span>OpenCV</span><span>RAG</span><span>MCP</span>
   </div></div>
 
   <div class="ticker-cap mono">Infra &amp; web</div>
-  <div class="ticker-row rev"><div class="ticker-track">
+  <div class="ticker-row"><div class="ticker-track">
     <span>React</span><span>FastAPI</span><span>Flask</span><span>Django</span><span>PostgreSQL</span><span>RabbitMQ</span><span>AWS</span><span>CI/CD</span><span>Grafana</span>
     <span>React</span><span>FastAPI</span><span>Flask</span><span>Django</span><span>PostgreSQL</span><span>RabbitMQ</span><span>AWS</span><span>CI/CD</span><span>Grafana</span>
   </div></div>
