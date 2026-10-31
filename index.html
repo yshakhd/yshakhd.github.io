@@ -195,6 +195,7 @@ a{ color:inherit; }
 
 .facts-strip{ display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--s4); padding-top: var(--s4); border-top:1px solid var(--night-line); }
 @media (max-width:780px){ .facts-strip{ grid-template-columns: repeat(2,minmax(0,1fr)); } }
+.fitem--wide{ grid-column: 1 / -1; }
 .fitem dt{ font-family: var(--f-mono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color: var(--night-ink3); margin:0 0 .4rem; }
 .fitem dd{ margin:0; color: var(--night-ink); font-size:.94rem; }
 
@@ -490,8 +491,9 @@ footer{ padding: var(--s3) 0 var(--s5); display:flex; flex-wrap:wrap; gap: var(-
 
     <dl class="facts-strip r">
       <div class="fitem"><dt>Role</dt><dd>Software Engineer, Index Engines</dd></div>
-      <div class="fitem"><dt>Education</dt><dd>MS Computer Engineering, Purdue '24</dd></div>
-      <div class="fitem"><dt>Coursework</dt><dd>Compilers · Machine Learning · Operating Systems · Computer Architecture · Microprocessors · Networking · ASIC Design · Digital Systems Design · Embedded Systems</dd></div>
+      <div class="fitem"><dt>Education</dt><dd>MS Computer Engineering '24 and BS Computer Engineering '23, Purdue, minor in Mathematics</dd></div>
+      <div class="fitem"><dt>Work authorization</dt><dd>Permanent Resident</dd></div>
+      <div class="fitem fitem--wide"><dt>Coursework</dt><dd>Compilers · Machine Learning · Operating Systems · Computer Architecture · Microprocessors · Networking · ASIC Design · Digital Systems Design · Embedded Systems</dd></div>
       <div class="fitem"><dt>Languages</dt><dd>English · Hindi · Kannada</dd></div>
     </dl>
   </div>
@@ -569,7 +571,7 @@ footer{ padding: var(--s3) 0 var(--s5); display:flex; flex-wrap:wrap; gap: var(-
       <article class="stack-card r" style="top: 15.4rem;">
         <div class="sc-top mono"><span class="tag">Robotics · Perception</span></div>
         <h3>Mars Rover Guidance &amp; Navigation</h3>
-        <p>A competition rover that had to cross unknown terrain and reach every checkpoint, each one marked by a flag carrying a QR code, without hitting whatever obstacles the course put in between. YOLO finds the flags, and the QR code on the flag identifies which checkpoint it is. Underneath that, SLAM builds the map as the rover drives, fusing camera, IMU and GPS across separate threads, with path planning and obstacle avoidance in modern C++ and an MQTT link carrying telemetry back to the ground station.</p>
+        <p>Built with Purdue Boiler Robotics: a competition rover that had to cross unknown terrain and reach every checkpoint, each one marked by a flag carrying a QR code, without hitting whatever obstacles the course put in between. YOLO finds the flags, and the QR code on the flag identifies which checkpoint it is. Underneath that, SLAM builds the map as the rover drives, fusing camera, IMU and GPS across separate threads, with path planning and obstacle avoidance in modern C++ and an MQTT link carrying telemetry back to the ground station.</p>
         <div class="sc-bottom"><div class="sc-chips"><span>C++</span><span>SLAM</span><span>YOLO</span><span>MQTT</span><span>Threading</span></div></div>
       </article>
 
@@ -648,7 +650,7 @@ footer{ padding: var(--s3) 0 var(--s5); display:flex; flex-wrap:wrap; gap: var(-
         <h3>Pavilion Data Systems</h3><span class="role">Software / Systems Engineering Intern</span>
         <ul>
           <li>Designed a RabbitMQ message-brokering framework for high-throughput stats collection, <strong>cutting backend request latency 10×</strong>.</li>
-          <li>Parallelized storage upgrade workflows with multiprocessing and threading: <strong>300% faster disruptive, 200% non-disruptive</strong>.</li>
+          <li>Parallelized upgrade workflows for an NVMe-oF storage system with multiprocessing and threading: <strong>300% faster disruptive, 200% non-disruptive</strong>.</li>
         </ul>
       </div>
     </article>
